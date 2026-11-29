@@ -1,0 +1,31 @@
+$kind: http-request
+description: ""
+url: http://127.0.0.1:8000/api/v1/checkout
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: "{\r
+
+    \ \"recipient_name\": \"Budi Customer\",\r
+
+    \ \"phone\": \"081234567890\",\r
+
+    \ \"address\": \"Jl. Praktikum No. 10, Purwokerto\",\r
+
+    \ \"shipping_service_id\": 1,\r
+
+    \ \"items\": [\r
+
+    \ {\"product_id\": 1, \"quantity\": 2}\r
+
+    \ ]\r
+
+    }\r\n"
+auth:
+  type: bearer
+  credentials:
+    token: 2|HU80AcHN1yafhjT2ccKoOpgXCsutv8prAEfmtCzKc6af7caf
+order: 5000

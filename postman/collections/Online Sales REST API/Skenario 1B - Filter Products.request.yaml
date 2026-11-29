@@ -1,0 +1,11 @@
+$kind: http-request
+description: ""
+url: http://127.0.0.1:8000/api/v1/products?q=mouse&min_price=50000&max_price=500000&ready=1&sort=price_asc
+method: GET
+queryParams:
+  q: mouse
+  min_price: "50000"
+  max_price: "500000"
+  ready: "1"
+  sort: price_asc
+order: 2000
