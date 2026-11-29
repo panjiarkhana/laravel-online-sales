@@ -1,0 +1,14 @@
+$kind: http-request
+description: ""
+url: http://127.0.0.1:8000/api/v1/admin/orders/3/confirm
+method: PATCH
+headers:
+  Accept: application/json
+body:
+  type: json
+  content: ""
+auth:
+  type: bearer
+  credentials:
+    token: 4|oCkvEmOZJnnMAuLHDDJSHm4jdh9325FEiv9IJ2Vk8c19ecaa
+order: 8000

@@ -1,0 +1,14 @@
+name: Globals
+values:
+  - key: base_url
+    value: http://127.0.0.1:8000/api/v1
+    enabled: true
+  - key: customer_token
+    value: ""
+    enabled: true
+  - key: admin_token
+    value: ""
+    enabled: true
+  - key: order_id
+    value: "1"
+    enabled: true
