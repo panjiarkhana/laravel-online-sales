@@ -103,5 +103,23 @@ public function cancel(Request $request, Order $order): JsonResponse
  'data' => new OrderResource($order->fresh()->load(['user', 'items'])),
  ]);
  }
-}
 
+    public function statistics(): JsonResponse
+    {
+        $totalOrders = Order::count();
+        $totalRevenue = (float) Order::where('status', '!=', 'cancelled')->sum('grand_total');
+        $byStatus = Order::query()
+            ->selectRaw('status, COUNT(*) as total')
+            ->groupBy('status')
+            ->pluck('total', 'status');
+
+        return response()->json([
+            'message' => 'Statistik pesanan berhasil dimuat.',
+            'data' => [
+                'total_orders' => $totalOrders,
+                'total_revenue' => $totalRevenue,
+                'orders_by_status' => $byStatus,
+            ],
+        ]);
+    }
+}
